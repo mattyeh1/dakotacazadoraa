@@ -46,6 +46,11 @@ export default function Navbar() {
                 <Link href="/perfil" className="text-dakota-brown hover:text-dakota-sand transition-colors font-medium">
                   Perfil
                 </Link>
+                {user.rol === 'admin' && (
+                  <Link href="/admin" className="text-dakota-brown hover:text-dakota-sand transition-colors font-medium">
+                    Admin
+                  </Link>
+                )}
                 <button 
                   onClick={logout}
                   className="text-dakota-brown hover:text-dakota-sand transition-colors font-medium"
