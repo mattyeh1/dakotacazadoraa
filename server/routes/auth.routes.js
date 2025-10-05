@@ -31,20 +31,21 @@ router.post('/registro', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const result = await client.query(
-      'INSERT INTO usuarios (nombre, email, password) VALUES ($1, $2, $3) RETURNING id, nombre, email',
-      [nombre, email, hashedPassword]
+      'INSERT INTO usuarios (nombre, email, password, rol) VALUES ($1, $2, $3, $4) RETURNING id, nombre, email, rol',
+      [nombre, email, hashedPassword, 'usuario']
     );
 
     const newUser = result.rows[0];
 
-    const token = jwt.sign({ id: newUser.id }, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ id: newUser.id, rol: newUser.rol }, JWT_SECRET, { expiresIn: '7d' });
 
     res.status(201).json({
       token,
       user: {
         id: newUser.id,
         nombre: newUser.nombre,
-        email: newUser.email
+        email: newUser.email,
+        rol: newUser.rol
       }
     });
   } catch (error) {
@@ -81,14 +82,15 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Credenciales inválidas' });
     }
 
-    const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ id: user.id, rol: user.rol }, JWT_SECRET, { expiresIn: '7d' });
 
     res.json({
       token,
       user: {
         id: user.id,
         nombre: user.nombre,
-        email: user.email
+        email: user.email,
+        rol: user.rol
       }
     });
   } catch (error) {
