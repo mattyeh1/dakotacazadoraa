@@ -11,7 +11,7 @@ export default function Footer() {
               alt="Dakota Cazadora" 
               width={180} 
               height={45}
-              className="h-10 w-auto mb-4"
+              className="h-10 w-auto mb-4 logo-filter"
             />
             <p className="text-dakota-brown/80 text-sm">
               Joyería artesanal italiana que combina elegancia clásica con diseño contemporáneo.
