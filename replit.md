@@ -114,7 +114,13 @@ Sitio web de e-commerce de lujo para "Dakota Cazadora", una marca de joyería ar
    - Compromiso con la excelencia
    - Diseño elegante y minimalista
 
-3. **Tienda** (`/tienda`)
+3. **Cuidados** (`/cuidados`)
+   - Guía completa de cuidado de joyas
+   - Limpieza y almacenamiento
+   - Cuidados específicos por material
+   - Recomendaciones profesionales
+
+4. **Tienda** (`/tienda`)
    - Catálogo completo de productos
    - Filtros por categoría (preparado para futuras implementaciones)
    - Ordenamiento de productos
