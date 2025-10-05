@@ -3,7 +3,5 @@
   "/_error": "pages/_error.js",
   "/_document": "pages/_document.js",
   "/": "pages/index.js",
-  "/tienda": "pages/tienda.js",
-  "/admin": "pages/admin.js",
   "/api/productos": "pages/api/productos.js"
 }

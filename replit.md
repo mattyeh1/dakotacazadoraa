@@ -241,13 +241,56 @@ npm run db:studio    # Abrir Drizzle Studio (GUI para la BD)
 - **Estados**: pendiente → pagado / rechazado / cancelado
 - **Seguridad**: Verifica datos de pago con API de Mercado Pago
 
+## Panel de Administración ✅
+
+### Sistema Completo Implementado
+El sistema de administración permite gestionar usuarios, productos y órdenes desde una interfaz dedicada con protección de acceso.
+
+### Usuario Administrador
+- **Username**: marelevadm
+- **Email**: marelevadm@dakota.com
+- **Contraseña**: marielacompelev18!!
+- **Rol**: admin
+
+### Características del Panel
+- **Dashboard Principal** (`/admin`): Estadísticas generales (usuarios, productos, órdenes, ingresos)
+- **Gestión de Usuarios** (`/admin/usuarios`): CRUD completo, edición de roles, cambio de contraseñas
+- **Gestión de Productos** (`/admin/productos`): Crear, editar, eliminar productos con formulario completo
+- **Gestión de Órdenes** (`/admin/ordenes`): Ver todas las órdenes, cambiar estados, eliminar órdenes
+
+### Seguridad
+- **Middleware verificarAdmin**: Protege todas las rutas del backend
+- **JWT con rol**: Token incluye el rol del usuario para verificación
+- **Protección Frontend**: AdminLayout redirige a home si el usuario no es admin
+- **Navbar Dinámica**: Muestra enlace "Admin" solo a usuarios administradores
+
+### Endpoints Admin (Backend)
+- `GET /api/admin/stats` - Obtener estadísticas generales
+- `GET /api/admin/usuarios` - Listar usuarios
+- `PATCH /api/admin/usuarios/:id` - Actualizar usuario
+- `DELETE /api/admin/usuarios/:id` - Eliminar usuario
+- `GET /api/admin/productos` - Listar productos
+- `POST /api/admin/productos` - Crear producto
+- `PATCH /api/admin/productos/:id` - Actualizar producto
+- `DELETE /api/admin/productos/:id` - Eliminar producto
+- `GET /api/admin/ordenes` - Listar todas las órdenes
+- `PATCH /api/admin/ordenes/:id/estado` - Actualizar estado de orden
+- `DELETE /api/admin/ordenes/:id` - Eliminar orden
+
+### Estados de Orden Disponibles
+- `pendiente` - Orden creada, pago no confirmado
+- `pagado` - Pago confirmado por Mercado Pago
+- `rechazado` - Pago rechazado
+- `cancelado` - Orden cancelada
+- `enviado` - Orden enviada al cliente
+- `entregado` - Orden entregada
+
 ## Próximas Funcionalidades
 
-- Panel de administración para gestionar productos y pedidos
 - Sistema de filtros y búsqueda avanzada en tienda
-- Gestión de estados de envío
 - Notificaciones por email de confirmación de pedido
 - Sistema de cupones de descuento
+- Reportes y análisis avanzados en dashboard admin
 
 ## Notas de Desarrollo
 
