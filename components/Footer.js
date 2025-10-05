@@ -1,18 +1,10 @@
-import Image from 'next/image';
-
 export default function Footer() {
   return (
     <footer className="bg-dakota-beige mt-20">
       <div className="max-w-container mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
-            <Image 
-              src="/logo.png" 
-              alt="Dakota Cazadora" 
-              width={180} 
-              height={45}
-              className="h-10 w-auto mb-4 logo-filter"
-            />
+            <h3 className="font-serif text-2xl font-semibold mb-4 text-dakota-brown">Dakota Cazadora</h3>
             <p className="text-dakota-brown/80 text-sm">
               Joyería artesanal italiana que combina elegancia clásica con diseño contemporáneo.
             </p>
