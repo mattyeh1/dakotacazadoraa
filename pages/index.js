@@ -8,7 +8,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:3001/api/productos')
+    fetch('/api/productos')
       .then(res => res.json())
       .then(data => {
         const destacados = data.filter(p => p.destacado === 1).slice(0, 4);

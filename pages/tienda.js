@@ -8,7 +8,7 @@ export default function Tienda() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:3001/api/productos')
+    fetch('/api/productos')
       .then(res => res.json())
       .then(data => {
         setProductos(data);

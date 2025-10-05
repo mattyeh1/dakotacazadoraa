@@ -13,7 +13,7 @@ export default function ProductoDetalle() {
 
   useEffect(() => {
     if (id) {
-      fetch(`http://localhost:3001/api/productos/${id}`)
+      fetch(`/api/productos/${id}`)
         .then(res => res.json())
         .then(data => {
           setProducto(data);

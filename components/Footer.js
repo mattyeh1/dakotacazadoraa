@@ -13,10 +13,8 @@ export default function Footer() {
           <div>
             <h4 className="font-serif text-lg font-semibold mb-4 text-dakota-brown">Enlaces</h4>
             <ul className="space-y-2 text-sm">
+              <li><a href="/" className="text-dakota-brown/80 hover:text-dakota-brown transition-colors">Inicio</a></li>
               <li><a href="/tienda" className="text-dakota-brown/80 hover:text-dakota-brown transition-colors">Tienda</a></li>
-              <li><a href="/colecciones" className="text-dakota-brown/80 hover:text-dakota-brown transition-colors">Colecciones</a></li>
-              <li><a href="/sobre-nosotros" className="text-dakota-brown/80 hover:text-dakota-brown transition-colors">Sobre Nosotros</a></li>
-              <li><a href="/contacto" className="text-dakota-brown/80 hover:text-dakota-brown transition-colors">Contacto</a></li>
             </ul>
           </div>
           

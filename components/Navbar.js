@@ -16,12 +16,6 @@ export default function Navbar() {
             <Link href="/tienda" className="text-dakota-brown hover:text-dakota-sand transition-colors font-medium">
               Tienda
             </Link>
-            <Link href="/colecciones" className="text-dakota-brown hover:text-dakota-sand transition-colors font-medium">
-              Colecciones
-            </Link>
-            <Link href="/sobre-nosotros" className="text-dakota-brown hover:text-dakota-sand transition-colors font-medium">
-              Sobre Nosotros
-            </Link>
           </div>
 
           <div className="flex items-center space-x-6">

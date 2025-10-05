@@ -1,14 +1,22 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --color-dakota-cream: #F5F5DC;
+  --color-dakota-beige: #E1C699;
+  --color-dakota-sand: #D2B48C;
+  --color-dakota-nude: #FFE5B4;
+  --color-dakota-brown: #5C4033;
+}
 
 @layer base {
   body {
-    @apply antialiased;
+    font-family: var(--font-sans);
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    font-family: var(--font-serif);
   }
 }
 
