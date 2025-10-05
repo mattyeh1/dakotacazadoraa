@@ -3,8 +3,6 @@
   "/_error": "pages/_error.js",
   "/_document": "pages/_document.js",
   "/": "pages/index.js",
-  "/api/productos": "pages/api/productos.js",
   "/admin": "pages/admin.js",
-  "/admin/productos": "pages/admin/productos.js",
-  "/login": "pages/login.js"
+  "/admin/productos": "pages/admin/productos.js"
 }

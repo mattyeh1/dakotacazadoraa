@@ -2,6 +2,7 @@ import { useAuth } from '../context/AuthContext';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function AdminLayout({ children }) {
   const { user, loading, logout } = useAuth();
@@ -39,10 +40,14 @@ export default function AdminLayout({ children }) {
         <div className="p-6 border-b border-dakota-arena">
           <div className="flex items-center justify-between">
             {sidebarOpen && (
-              <Link href="/">
-                <h1 className="font-playfair text-2xl text-dakota-marron cursor-pointer">
-                  Dakota Admin
-                </h1>
+              <Link href="/" className="hover:opacity-80 transition-opacity">
+                <Image 
+                  src="/logo.png" 
+                  alt="Dakota Cazadora" 
+                  width={160} 
+                  height={40}
+                  className="h-8 w-auto"
+                />
               </Link>
             )}
             <button

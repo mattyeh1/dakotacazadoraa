@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
@@ -11,8 +12,15 @@ export default function Navbar() {
     <nav className="bg-dakota-cream border-b border-dakota-sand">
       <div className="max-w-container mx-auto px-6 py-6">
         <div className="flex items-center justify-between">
-          <Link href="/" className="font-serif text-3xl font-semibold text-dakota-brown tracking-tight hover:text-dakota-sand transition-colors">
-            Dakota Cazadora
+          <Link href="/" className="hover:opacity-80 transition-opacity">
+            <Image 
+              src="/logo.png" 
+              alt="Dakota Cazadora" 
+              width={200} 
+              height={50}
+              className="h-10 w-auto"
+              priority
+            />
           </Link>
           
           <div className="hidden md:flex items-center space-x-10">
