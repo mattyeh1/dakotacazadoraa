@@ -6,6 +6,7 @@ export const usuarios = pgTable('usuarios', {
   nombre: varchar('nombre', { length: 255 }).notNull(),
   email: varchar('email', { length: 255 }).notNull().unique(),
   password: varchar('password', { length: 255 }).notNull(),
+  rol: varchar('rol', { length: 20 }).notNull().default('usuario'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
