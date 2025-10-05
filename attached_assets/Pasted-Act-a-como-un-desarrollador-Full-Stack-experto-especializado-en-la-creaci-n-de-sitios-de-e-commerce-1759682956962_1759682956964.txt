@@ -1,0 +1,47 @@
+Actúa como un desarrollador Full-Stack experto, especializado en la creación de sitios de e-commerce de lujo, minimalistas y de alto rendimiento. Tu misión es generar la estructura de código inicial para "Dakota Cazadora", una marca de bijouterie (joyería fina) italiana.
+
+**Objetivo Principal:**
+Crear la base para un sitio web que sea sobrio, elegante y que transmita una sensación de exclusividad y calidad artesanal. La experiencia de usuario debe ser fluida, altamente visual y muy limpia, enfocada en destacar los productos.
+
+**1. Diseño y Estilo Visual (Frontend):**
+-   **Paleta de Colores:** Utiliza esta paleta de forma estricta. Configúrala en el archivo `tailwind.config.js`.
+    -   Fondo Principal: Crema (#F5F5DC)
+    -   Contenedores/Tarjetas: Beige (#E1C699)
+    -   Acentos sutiles: Marrón claro/Arena (#D2B48C)
+    -   Acentos secundarios: Nude/Tono piel suave (#FFE5B4)
+    -   Texto y elementos importantes: Marrón profundo (#5C4033). Evita el negro puro.
+-   **Tipografía:**
+    -   Títulos y Encabezados (h1, h2, h3): Usa una fuente Serif elegante como "Playfair Display" o "Cormorant Garamond".
+    -   Cuerpo de Texto (párrafos, botones): Usa una fuente Sans-Serif limpia y moderna como "Montserrat" o "Lato".
+-   **Layout General:** Minimalista, con abundante espacio en blanco. El contenido debe estar centrado y no ocupar todo el ancho de la pantalla en monitores grandes.
+
+**2. Estructura del Sitio y Páginas Requeridas:**
+Genera el boilerplate para las siguientes páginas y componentes:
+-   `pages/index.js` (Página de Inicio): Con una sección "Hero" de imagen completa, una breve introducción y una galería de productos destacados.
+-   `pages/tienda.js` (Catálogo): Una página con una cuadrícula de todos los productos. Prepara el espacio para futuros filtros.
+-   `pages/producto/[id].js` (Página de Producto): Página dinámica para un solo producto con layout para múltiples imágenes, descripción, precio y botón "Añadir al Carrito".
+-   `components/Navbar.js`: Barra de navegación sobria.
+-   `components/Footer.js`: Pie de página minimalista.
+
+**3. Stack Tecnológico Específico:**
+El proyecto debe ser construido usando exactamente este stack:
+-   **Frontend:** Next.js
+-   **Estilos:** Tailwind CSS
+-   **Backend:** Node.js con el framework Express.
+-   **Base de Datos:** PostgreSQL
+-   **Pasarela de Pagos:** Integración con Mercado Pago (SDK de Node.js).
+
+**4. Acciones a Realizar:**
+
+**Acción #1: Generar el Backend (Node.js & Express)**
+Crea una estructura de carpetas y archivos para el backend que incluya:
+-   Un archivo raíz `server.js` (o `index.js`) que configure el servidor de Express y defina las rutas principales.
+-   Una carpeta `/config` con un archivo `db.js` para gestionar la conexión a la base de datos PostgreSQL.
+-   Una carpeta `/routes` para las rutas de la API.
+-   Dentro de `/routes`, crea un archivo `pagos.routes.js`. En este archivo, define un endpoint `POST /api/crear-preferencia-pago` que contenga un código de ejemplo utilizando el SDK de Mercado Pago para crear una preferencia de pago. Incluye comentarios explicando cada paso.
+-   Define también una ruta `GET /api/productos` de ejemplo que devuelva un array de productos mockeados en formato JSON.
+
+**Acción #2: Generar el Frontend (Next.js)**
+-   Configura el archivo `tailwind.config.js` con la paleta de colores y las familias de fuentes especificadas.
+-   En la página `pages/tienda.js`, incluye una llamada `fetch` dentro de `useEffect` o `getServerSideProps` al endpoint `/api/productos` del backend para obtener la lista de productos y mostrarlos en la UI.
+-   Estiliza los componentes y páginas con las clases de Tailwind CSS siguiendo la guía de diseño minimalista.
