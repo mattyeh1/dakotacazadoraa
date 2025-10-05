@@ -40,12 +40,16 @@ Sitio web de e-commerce de lujo para "Dakota Cazadora", una marca de joyería ar
 │   ├── Navbar.js        # Barra de navegación con autenticación
 │   └── Footer.js        # Pie de página
 ├── context/             # Contextos de React
-│   └── AuthContext.js  # Contexto de autenticación global
+│   ├── AuthContext.js  # Contexto de autenticación global
+│   └── CartContext.js  # Contexto del carrito de compras
 ├── pages/               # Páginas de Next.js
 │   ├── api/            # API Routes (proxies al backend)
 │   │   ├── auth/       # Endpoints de autenticación
 │   │   │   ├── login.js
 │   │   │   └── registro.js
+│   │   ├── ordenes/    # Endpoints de órdenes
+│   │   │   ├── crear.js
+│   │   │   └── mis-ordenes.js
 │   │   └── productos/  # Endpoints de productos
 │   ├── _app.js         # Configuración global con AuthProvider
 │   ├── _document.js    # Documento HTML personalizado
@@ -54,6 +58,11 @@ Sitio web de e-commerce de lujo para "Dakota Cazadora", una marca de joyería ar
 │   ├── login.js        # Página de inicio de sesión
 │   ├── registro.js     # Página de registro
 │   ├── perfil.js       # Página de perfil (protegida)
+│   ├── carrito.js      # Página del carrito de compras
+│   ├── checkout.js     # Página de checkout y pago
+│   ├── pago-exitoso.js # Resultado pago exitoso
+│   ├── pago-fallido.js # Resultado pago fallido
+│   ├── pago-pendiente.js # Resultado pago pendiente
 │   └── producto/[id].js # Página de detalle de producto
 ├── server/              # Backend Express
 │   ├── index.js        # Servidor principal
@@ -63,9 +72,10 @@ Sitio web de e-commerce de lujo para "Dakota Cazadora", una marca de joyería ar
 │   └── routes/         # Rutas de la API
 │       ├── productos.routes.js
 │       ├── pagos.routes.js
-│       └── auth.routes.js
+│       ├── auth.routes.js
+│       └── ordenes.routes.js
 ├── shared/              # Código compartido
-│   └── schema.ts       # Esquema de Drizzle ORM (usuarios, ordenes, productos)
+│   └── schema.ts       # Esquema de Drizzle ORM (usuarios, ordenes, items_orden, productos)
 ├── styles/              # Estilos globales
 │   └── globals.css     # CSS con Tailwind
 └── drizzle.config.ts   # Configuración de Drizzle
@@ -76,6 +86,11 @@ Sitio web de e-commerce de lujo para "Dakota Cazadora", una marca de joyería ar
 ### Autenticación
 - `POST /api/auth/registro` - Registrar nuevo usuario (hashea password con bcrypt, retorna JWT)
 - `POST /api/auth/login` - Iniciar sesión (valida credenciales, retorna JWT)
+
+### Órdenes
+- `POST /api/ordenes/crear` - Crear nueva orden con items del carrito (requiere autenticación)
+- `GET /api/ordenes/mis-ordenes` - Obtener historial de pedidos del usuario (requiere autenticación)
+- `PATCH /api/ordenes/:id/estado` - Actualizar estado de orden (usado por webhook)
 
 ### Productos
 - `GET /api/productos` - Obtener todos los productos
@@ -117,8 +132,28 @@ Sitio web de e-commerce de lujo para "Dakota Cazadora", una marca de joyería ar
 
 6. **Perfil** (`/perfil`) - Ruta Protegida
    - Información del usuario
-   - Placeholder para historial de pedidos
+   - Historial completo de pedidos con detalles
+   - Visualización de items por orden
+   - Estados de pedidos (pendiente, pagado, rechazado)
    - Redirección automática a login si no hay sesión activa
+
+7. **Carrito** (`/carrito`)
+   - Visualización de productos agregados
+   - Modificar cantidades
+   - Eliminar productos
+   - Resumen de total
+   - Botón para proceder al pago
+
+8. **Checkout** (`/checkout`) - Ruta Protegida
+   - Resumen final del pedido
+   - Creación de orden en base de datos
+   - Integración con Mercado Pago
+   - Redirección a pasarela de pago
+
+9. **Resultados de Pago**
+   - `/pago-exitoso` - Confirmación de pago exitoso
+   - `/pago-fallido` - Notificación de pago rechazado
+   - `/pago-pendiente` - Estado de pago en proceso
 
 ## Variables de Entorno Necesarias
 
@@ -176,15 +211,43 @@ npm run db:studio    # Abrir Drizzle Studio (GUI para la BD)
 - Verifica JWT en header Authorization
 - Agrega userId al request para uso en rutas protegidas
 
+## Sistema de Carrito de Compras ✅
+
+### Implementación Completa
+- **CartContext**: Contexto global para manejo del carrito con persistencia en localStorage
+- **Funcionalidades**: Agregar, eliminar, actualizar cantidad, limpiar carrito
+- **Contador en Navbar**: Badge visual mostrando cantidad de items
+- **Página de Carrito**: Vista completa con gestión de productos y totales
+- **Persistencia**: Los productos se mantienen entre sesiones
+
+### Base de Datos
+- **Tabla ordenes**: Almacena información de pedidos (usuario_id, total, estado, mercadopago_id)
+- **Tabla items_orden**: Detalles de productos por orden (orden_id, producto_id, cantidad, precio, subtotal)
+- **Relaciones**: ordenes ↔ items_orden ↔ productos con referencias correctas
+
+### Flujo de Checkout Completo ✅
+1. **Agregar al carrito** → Productos se guardan con cantidad y precio
+2. **Ver carrito** → Modificar cantidades, eliminar items, ver total
+3. **Proceder al pago** → Verificar autenticación (redirige a login si es necesario)
+4. **Crear orden** → Se guarda en BD con todos los items
+5. **Generar preferencia Mercado Pago** → Se crea link de pago con metadata de orden
+6. **Pago** → Usuario completa pago en Mercado Pago
+7. **Webhook** → Backend actualiza estado de orden automáticamente
+8. **Confirmación** → Usuario ve resultado y puede ver historial en perfil
+
+### Webhook de Mercado Pago ✅
+- **Endpoint**: `/api/webhook-mercadopago`
+- **Funcionalidad**: Actualiza automáticamente el estado de órdenes cuando se confirma el pago
+- **Estados**: pendiente → pagado / rechazado / cancelado
+- **Seguridad**: Verifica datos de pago con API de Mercado Pago
+
 ## Próximas Funcionalidades
 
-- Carrito de compras funcional con persistencia
-- Flujo completo de checkout con Mercado Pago
-- Vincular órdenes con usuarios autenticados
-- Historial de pedidos en el perfil
-- Panel de administración
-- Sistema de filtros y búsqueda avanzada
-- Gestión de pedidos y estados de envío
+- Panel de administración para gestionar productos y pedidos
+- Sistema de filtros y búsqueda avanzada en tienda
+- Gestión de estados de envío
+- Notificaciones por email de confirmación de pedido
+- Sistema de cupones de descuento
 
 ## Notas de Desarrollo
 
