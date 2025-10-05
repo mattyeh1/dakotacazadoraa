@@ -1,0 +1,75 @@
+Actúa como un desarrollador Full-Stack experto. Tu tarea es implementar un sistema completo de autenticación de usuarios en una aplicación de e-commerce existente que utiliza Next.js, Node.js/Express y PostgreSQL.
+
+Objetivo: Crear un flujo seguro de registro, inicio de sesión y gestión de perfiles de usuario, conectando el frontend con el backend y la base de datos.
+
+Acción #1: Backend (Node.js & Express)
+Instala las dependencias necesarias:
+
+npm install bcryptjs jsonwebtoken
+
+Crea la ruta de Registro (POST /api/auth/registro):
+
+Entrada: Debe aceptar nombre, email y password en el cuerpo de la petición.
+
+Lógica:
+
+Verifica que el email no exista ya en la base de datos.
+
+"Hashea" la contraseña recibida utilizando bcrypt. Nunca guardes la contraseña en texto plano.
+
+Guarda el nuevo usuario (con la contraseña hasheada) en la tabla Usuarios de PostgreSQL.
+
+Genera un JSON Web Token (JWT) que contenga el id del nuevo usuario.
+
+Salida: Devuelve el JWT al cliente en formato JSON.
+
+Crea la ruta de Login (POST /api/auth/login):
+
+Entrada: Debe aceptar email y password.
+
+Lógica:
+
+Busca al usuario en la base de datos por su email. Si no existe, devuelve un error.
+
+Usa bcrypt.compare() para comparar la contraseña recibida con el hash guardado en la base de datos.
+
+Si la contraseña es correcta, genera un nuevo JWT con el id del usuario.
+
+Salida: Si la autenticación es exitosa, devuelve el JWT. Si no, devuelve un error de credenciales inválidas.
+
+Acción #2: Frontend (Next.js & React)
+Crea un Contexto de Autenticación (context/AuthContext.js):
+
+Usa el Context API de React para gestionar el estado de autenticación global.
+
+Debe almacenar el token JWT y la información del usuario (user).
+
+Debe exponer funciones como login(email, password), register(nombre, email, password) y logout(). Estas funciones harán las llamadas fetch a los endpoints del backend que creaste en el paso anterior.
+
+Envuelve toda la aplicación en pages/_app.js con este AuthProvider.
+
+Crea las Páginas de Formularios:
+
+pages/login.js: Un formulario para iniciar sesión que llame a la función login del AuthContext.
+
+pages/registro.js: Un formulario para registrar nuevos usuarios que llame a la función register del AuthContext.
+
+Crea una Ruta Protegida (pages/perfil.js):
+
+Esta página mostrará la información del usuario y su historial de pedidos (por ahora, un placeholder está bien).
+
+Debe verificar el AuthContext. Si no hay un usuario logueado (user es null), debe redirigir automáticamente al usuario a la página /login.
+
+Acción #3: Base de Datos (PostgreSQL)
+Modifica la Tabla de Órdenes:
+
+Ejecuta el siguiente comando SQL para añadir la columna que vinculará cada orden con un usuario:
+
+ALTER TABLE Ordenes
+ADD COLUMN usuario_id INTEGER REFERENCES Usuarios(id);
+
+Asegúrate de que la tabla Usuarios ya existe con una columna id como clave primaria.
+
+Actualiza la Lógica de Creación de Órdenes:
+
+Modifica el endpoint del backend que crea una orden para que, si la petición viene de un usuario autenticado (verificando su JWT), se guarde el usuario_id junto con el resto de los datos de la orden.
