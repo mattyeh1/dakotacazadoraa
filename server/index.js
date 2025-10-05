@@ -4,6 +4,7 @@ require('dotenv').config();
 
 const productosRoutes = require('./routes/productos.routes');
 const pagosRoutes = require('./routes/pagos.routes');
+const authRoutes = require('./routes/auth.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -13,6 +14,7 @@ app.use(express.json());
 
 app.use('/api/productos', productosRoutes);
 app.use('/api', pagosRoutes);
+app.use('/api/auth', authRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Backend Dakota Cazadora funcionando correctamente' });
