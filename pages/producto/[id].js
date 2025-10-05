@@ -2,14 +2,17 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import { useCart } from '../../context/CartContext';
 
 export default function ProductoDetalle() {
   const router = useRouter();
   const { id } = router.query;
+  const { addToCart } = useCart();
   const [producto, setProducto] = useState(null);
   const [loading, setLoading] = useState(true);
   const [imagenActual, setImagenActual] = useState(0);
   const [cantidad, setCantidad] = useState(1);
+  const [agregado, setAgregado] = useState(false);
 
   useEffect(() => {
     if (id) {
@@ -56,7 +59,9 @@ export default function ProductoDetalle() {
   ];
 
   const handleAddToCart = () => {
-    alert(`Agregado al carrito: ${cantidad} x ${producto.nombre}`);
+    addToCart(producto, cantidad);
+    setAgregado(true);
+    setTimeout(() => setAgregado(false), 2000);
   };
 
   return (
@@ -153,7 +158,7 @@ export default function ProductoDetalle() {
                 disabled={producto.stock === 0}
                 className="w-full bg-dakota-brown text-dakota-cream py-4 rounded-sm font-medium text-lg hover:bg-dakota-brown/90 transition-colors disabled:bg-dakota-brown/50 disabled:cursor-not-allowed mb-4"
               >
-                {producto.stock > 0 ? 'Añadir al Carrito' : 'Agotado'}
+                {agregado ? '✓ Agregado al carrito' : producto.stock > 0 ? 'Añadir al Carrito' : 'Agotado'}
               </button>
 
               <div className="border-t border-dakota-sand pt-6 mt-6">

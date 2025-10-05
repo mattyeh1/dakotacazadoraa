@@ -16,7 +16,7 @@ router.post('/crear-preferencia-pago', async (req, res) => {
     });
     const preference = new Preference(client);
 
-    const { items, payer } = req.body;
+    const { items, payer, ordenId } = req.body;
 
     const preferenceData = {
       items: items.map(item => ({
@@ -32,7 +32,11 @@ router.post('/crear-preferencia-pago', async (req, res) => {
         pending: `${process.env.FRONTEND_URL || 'http://localhost:3000'}/pago-pendiente`
       },
       auto_return: 'approved',
-      notification_url: `${process.env.BACKEND_URL || 'http://localhost:3001'}/api/webhook-mercadopago`
+      notification_url: `${process.env.BACKEND_URL || 'http://localhost:3001'}/api/webhook-mercadopago`,
+      external_reference: ordenId ? ordenId.toString() : null,
+      metadata: {
+        orden_id: ordenId
+      }
     };
 
     const result = await preference.create({ body: preferenceData });
@@ -58,6 +62,43 @@ router.post('/webhook-mercadopago', async (req, res) => {
     
     if (type === 'payment') {
       console.log('Notificación de pago recibida:', data);
+      
+      if (data && data.id) {
+        const { MercadoPagoConfig, Payment } = require('mercadopago');
+        const { db } = require('../db');
+        const { ordenes } = require('../../shared/schema');
+        const { eq } = require('drizzle-orm');
+        
+        const client = new MercadoPagoConfig({ 
+          accessToken: process.env.MERCADOPAGO_ACCESS_TOKEN 
+        });
+        const payment = new Payment(client);
+        
+        const paymentInfo = await payment.get({ id: data.id });
+        
+        if (paymentInfo && paymentInfo.external_reference) {
+          const ordenId = parseInt(paymentInfo.external_reference);
+          let nuevoEstado = 'pendiente';
+          
+          if (paymentInfo.status === 'approved') {
+            nuevoEstado = 'pagado';
+          } else if (paymentInfo.status === 'rejected') {
+            nuevoEstado = 'rechazado';
+          } else if (paymentInfo.status === 'cancelled') {
+            nuevoEstado = 'cancelado';
+          }
+          
+          await db
+            .update(ordenes)
+            .set({ 
+              estado: nuevoEstado,
+              mercadopagoId: data.id.toString()
+            })
+            .where(eq(ordenes.id, ordenId));
+          
+          console.log(`Orden ${ordenId} actualizada a estado: ${nuevoEstado}`);
+        }
+      }
     }
     
     res.status(200).send('OK');

@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
+  const { getCartItemsCount } = useCart();
+  const itemCount = getCartItemsCount();
 
   return (
     <nav className="bg-dakota-cream border-b border-dakota-sand">
@@ -27,11 +30,16 @@ export default function Navbar() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </button>
-            <button className="text-dakota-brown hover:text-dakota-sand transition-colors">
+            <Link href="/carrito" className="text-dakota-brown hover:text-dakota-sand transition-colors relative">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
-            </button>
+              {itemCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-dakota-brown text-dakota-cream text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center">
+                  {itemCount}
+                </span>
+              )}
+            </Link>
             
             {user ? (
               <>
