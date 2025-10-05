@@ -108,12 +108,18 @@ Sitio web de e-commerce de lujo para "Dakota Cazadora", una marca de joyería ar
    - Sección sobre artesanía italiana
    - Navbar con Login/Registro o Perfil/Logout según estado de autenticación
 
-2. **Tienda** (`/tienda`)
+2. **Nosotros** (`/nosotros`)
+   - Historia de la marca
+   - Filosofía y valores
+   - Compromiso con la excelencia
+   - Diseño elegante y minimalista
+
+3. **Tienda** (`/tienda`)
    - Catálogo completo de productos
    - Filtros por categoría (preparado para futuras implementaciones)
    - Ordenamiento de productos
 
-3. **Detalle de Producto** (`/producto/[id]`)
+4. **Detalle de Producto** (`/producto/[id]`)
    - Galería de imágenes del producto
    - Descripción detallada
    - Selector de cantidad
