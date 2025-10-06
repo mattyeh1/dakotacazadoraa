@@ -35,12 +35,9 @@ export default function Home() {
               Bijouterie Italiana de Lujo
             </span>
           </div>
-          <h1 className="font-serif font-bold text-dakota-brown mb-8 tracking-tight leading-[1.1] text-balance">
+          <h1 className="font-serif font-bold text-dakota-brown mb-12 tracking-tight leading-[1.1] text-balance">
             Dakota Cazadora
           </h1>
-          <p className="text-xl md:text-2xl text-dakota-brown/75 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
-            Descubre nuestra exclusiva colección de joyería artesanal, donde la elegancia italiana se encuentra con el diseño contemporáneo
-          </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link href="/tienda" className="btn-primary">
               Explorar Colección
@@ -67,10 +64,7 @@ export default function Home() {
             <h2 className="font-serif font-semibold text-dakota-brown mb-4">
               Piezas Destacadas
             </h2>
-            <div className="w-20 h-1 bg-dakota-brown/20 mx-auto mb-6"></div>
-            <p className="text-dakota-brown/70 text-lg max-w-2xl mx-auto">
-              Cada pieza es una obra de arte única, creada con dedicación y pasión
-            </p>
+            <div className="w-20 h-1 bg-dakota-brown/20 mx-auto"></div>
           </div>
 
           {loading ? (
@@ -144,13 +138,8 @@ export default function Home() {
                 Artesanía Italiana
               </h2>
               <div className="w-20 h-1 bg-dakota-brown/20 mb-8"></div>
-              <p className="text-dakota-brown/80 text-lg mb-6 leading-relaxed">
-                Cada pieza de Dakota Cazadora es creada a mano por maestros artesanos italianos, 
-                combinando técnicas ancestrales con diseños contemporáneos.
-              </p>
-              <p className="text-dakota-brown/70 mb-8 leading-relaxed">
-                Nuestra joyería no solo complementa tu estilo, sino que cuenta una historia de 
-                dedicación, pasión y excelencia transmitida de generación en generación.
+              <p className="text-dakota-brown/80 text-lg mb-8 leading-relaxed">
+                Cada pieza es creada a mano por maestros artesanos italianos.
               </p>
               <Link href="/nosotros" className="inline-flex items-center gap-2 text-dakota-brown font-medium hover:gap-4 transition-all">
                 Conoce Nuestra Historia
@@ -191,7 +180,7 @@ export default function Home() {
               </div>
               <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Calidad Premium</h3>
               <p className="text-dakota-brown/70 leading-relaxed">
-                Materiales nobles y técnicas artesanales que garantizan piezas de máxima calidad
+                Materiales nobles y técnicas artesanales
               </p>
             </div>
 
@@ -203,7 +192,7 @@ export default function Home() {
               </div>
               <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Tradición Italiana</h3>
               <p className="text-dakota-brown/70 leading-relaxed">
-                Herencia artesanal transmitida por generaciones de maestros joyeros
+                Herencia artesanal de maestros joyeros
               </p>
             </div>
 
@@ -215,7 +204,7 @@ export default function Home() {
               </div>
               <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Diseño Único</h3>
               <p className="text-dakota-brown/70 leading-relaxed">
-                Piezas exclusivas que expresan personalidad y se convierten en atemporales
+                Piezas exclusivas y atemporales
               </p>
             </div>
           </div>

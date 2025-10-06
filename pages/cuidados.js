@@ -8,24 +8,18 @@ export default function Cuidados() {
       
       <section className="relative py-20 bg-dakota-beige">
         <div className="max-w-container mx-auto px-6 text-center">
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-dakota-brown mb-6">
+          <h1 className="font-serif text-5xl md:text-6xl font-bold text-dakota-brown">
             Cuidado de tus Joyas
           </h1>
-          <p className="text-xl text-dakota-brown/80 max-w-3xl mx-auto">
-            Mantén la belleza y el brillo de tus piezas Dakota Cazadora por generaciones
-          </p>
         </div>
       </section>
 
       <section className="py-20 px-6">
         <div className="max-w-container mx-auto">
           <div className="mb-20">
-            <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-8 text-center">
+            <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-12 text-center">
               Guía de Cuidado Esencial
             </h2>
-            <p className="text-dakota-brown/80 text-center max-w-3xl mx-auto mb-12 leading-relaxed">
-              Nuestras joyas artesanales están elaboradas con materiales de la más alta calidad. Con el cuidado adecuado, conservarán su belleza original durante años.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
@@ -165,12 +159,9 @@ export default function Cuidados() {
           </div>
 
           <div className="bg-dakota-beige rounded-sm p-12 text-center">
-            <h2 className="font-serif text-3xl font-semibold text-dakota-brown mb-6">
+            <h2 className="font-serif text-3xl font-semibold text-dakota-brown mb-8">
               Mantenimiento Profesional
             </h2>
-            <p className="text-dakota-brown/80 max-w-3xl mx-auto mb-8 leading-relaxed">
-              Recomendamos llevar tus joyas a un joyero profesional al menos una vez al año para una limpieza profunda, revisión de engarces y pulido. Esto garantizará que tus piezas Dakota Cazadora mantengan su belleza y seguridad.
-            </p>
             <div className="inline-flex items-center gap-2 bg-dakota-brown/10 px-6 py-3 rounded-sm">
               <svg className="w-5 h-5 text-dakota-brown" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -185,12 +176,9 @@ export default function Cuidados() {
 
       <section className="py-16 px-6 bg-dakota-nude/30">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-3xl font-semibold text-dakota-brown mb-4">
-            Cuidar tus Joyas es Preservar su Historia
+          <h2 className="font-serif text-3xl font-semibold text-dakota-brown mb-8">
+            Piezas Hechas para Durar
           </h2>
-          <p className="text-dakota-brown/80 mb-8 leading-relaxed">
-            Cada pieza Dakota Cazadora está hecha para durar generaciones. Con estos cuidados simples, tus joyas seguirán contando tu historia por años.
-          </p>
           <a 
             href="/tienda" 
             className="inline-block bg-dakota-brown text-dakota-cream px-10 py-4 rounded-sm hover:bg-dakota-brown/90 transition-colors font-medium"

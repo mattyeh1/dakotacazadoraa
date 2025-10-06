@@ -8,12 +8,9 @@ export default function Nosotros() {
       
       <section className="relative py-20 bg-dakota-beige">
         <div className="max-w-container mx-auto px-6 text-center">
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-dakota-brown mb-6">
+          <h1 className="font-serif text-5xl md:text-6xl font-bold text-dakota-brown">
             Sobre Nosotros
           </h1>
-          <p className="text-xl text-dakota-brown/80 max-w-3xl mx-auto">
-            Una historia de pasión, artesanía y elegancia italiana
-          </p>
         </div>
       </section>
 
@@ -24,11 +21,8 @@ export default function Nosotros() {
               <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-6">
                 Nuestra Historia
               </h2>
-              <p className="text-dakota-brown/80 mb-4 leading-relaxed">
-                Dakota Cazadora nace de la pasión por la joyería artesanal italiana y el deseo de crear piezas únicas que cuenten historias. Cada una de nuestras creaciones es el resultado de años de tradición orfebre italiana combinada con un diseño contemporáneo.
-              </p>
               <p className="text-dakota-brown/80 leading-relaxed">
-                Inspirados en la elegancia atemporal y la artesanía meticulosa, trabajamos con los mejores materiales para ofrecerte joyas que no solo complementan tu estilo, sino que se convierten en parte de tu identidad.
+                Dakota Cazadora nace de la pasión por la joyería artesanal italiana. Cada una de nuestras creaciones combina tradición orfebre con diseño contemporáneo.
               </p>
             </div>
             <div className="bg-dakota-nude rounded-sm h-96 flex items-center justify-center">
@@ -54,11 +48,8 @@ export default function Nosotros() {
               <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-6">
                 Nuestra Filosofía
               </h2>
-              <p className="text-dakota-brown/80 mb-4 leading-relaxed">
-                Creemos que la joyería es más que un accesorio: es una expresión de personalidad, un recuerdo de momentos especiales y una inversión en belleza duradera.
-              </p>
               <p className="text-dakota-brown/80 leading-relaxed">
-                Por eso, cada pieza de Dakota Cazadora es creada con atención meticulosa al detalle, utilizando técnicas tradicionales italianas y materiales de la más alta calidad.
+                Cada pieza es creada con atención meticulosa al detalle, utilizando técnicas tradicionales italianas y materiales de la más alta calidad.
               </p>
             </div>
           </div>
@@ -76,7 +67,7 @@ export default function Nosotros() {
                 </div>
                 <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Calidad</h3>
                 <p className="text-dakota-brown/70 text-sm">
-                  Solo trabajamos con materiales premium y técnicas artesanales probadas por generaciones
+                  Materiales premium y técnicas artesanales
                 </p>
               </div>
               <div>
@@ -87,7 +78,7 @@ export default function Nosotros() {
                 </div>
                 <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Autenticidad</h3>
                 <p className="text-dakota-brown/70 text-sm">
-                  Cada pieza es única y refleja la verdadera tradición de la orfebrería italiana
+                  Tradición de la orfebrería italiana
                 </p>
               </div>
               <div>
@@ -98,7 +89,7 @@ export default function Nosotros() {
                 </div>
                 <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Pasión</h3>
                 <p className="text-dakota-brown/70 text-sm">
-                  El amor por la joyería guía cada decisión y cada detalle de nuestras creaciones
+                  El amor por la joyería en cada detalle
                 </p>
               </div>
             </div>
@@ -108,12 +99,9 @@ export default function Nosotros() {
 
       <section className="py-20 px-6 bg-dakota-sand/30">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-6">
+          <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-8">
             Comprometidos con la Excelencia
           </h2>
-          <p className="text-dakota-brown/80 text-lg mb-8 leading-relaxed">
-            En Dakota Cazadora, no solo vendemos joyas; creamos conexiones emocionales que duran toda la vida. Cada cliente es único, y nuestro compromiso es ofrecerte piezas que reflejen tu esencia y celebren tus momentos más importantes.
-          </p>
           <a 
             href="/tienda" 
             className="inline-block bg-dakota-brown text-dakota-cream px-10 py-4 rounded-sm hover:bg-dakota-brown/90 transition-colors font-medium"

@@ -55,12 +55,9 @@ export default function Tienda() {
             <span className="inline-block text-dakota-brown/60 tracking-[0.3em] text-sm font-medium uppercase mb-4">
               Colección Exclusiva
             </span>
-            <h1 className="font-serif font-bold text-dakota-brown mb-6 text-balance">
+            <h1 className="font-serif font-bold text-dakota-brown text-balance">
               Nuestra Colección
             </h1>
-            <p className="text-dakota-brown/70 text-lg max-w-2xl mx-auto leading-relaxed">
-              Explora nuestra selección exclusiva de joyería artesanal italiana, creada con pasión y dedicación
-            </p>
           </div>
         </div>
 
