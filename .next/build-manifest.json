@@ -28,10 +28,10 @@
       "static/chunks/main.js",
       "static/chunks/pages/_error.js"
     ],
-    "/cuidados": [
+    "/tienda": [
       "static/chunks/webpack.js",
       "static/chunks/main.js",
-      "static/chunks/pages/cuidados.js"
+      "static/chunks/pages/tienda.js"
     ]
   },
   "ampFirstPages": []
