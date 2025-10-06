@@ -1,95 +1,62 @@
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import Image from 'next/image';
 
 export default function Nosotros() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       
-      <section className="relative py-20 bg-dakota-beige">
+      {/* Hero Section */}
+      <section className="relative py-24 bg-gradient-to-br from-dakota-cream via-dakota-sand to-dakota-nude">
         <div className="max-w-container mx-auto px-6 text-center">
-          <h1 className="font-serif text-5xl md:text-6xl font-bold text-dakota-brown">
-            Sobre Nosotros
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-dakota-brown mb-4">
+            Nuestra Historia
           </h1>
+          <p className="text-xl text-dakota-brown/70 max-w-2xl mx-auto">
+            Una transformación que se entrelaza con las calles de Buenos Aires, la sofisticación de Europa y la pasión por el detalle.
+          </p>
         </div>
       </section>
 
+      {/* Mar's Story - Hero Section with Image */}
       <section className="py-20 px-6">
         <div className="max-w-container mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center mb-20">
-            <div>
-              <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-6">
-                Nuestra Historia
-              </h2>
-              <p className="text-dakota-brown/80 leading-relaxed">
-                Dakota Cazadora nace de la pasión por la joyería artesanal italiana. Cada una de nuestras creaciones combina tradición orfebre con diseño contemporáneo.
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Image */}
+            <div className="relative h-[500px] lg:h-[700px] rounded-sm overflow-hidden shadow-lg">
+              <Image
+                src="/mar-company.jpg"
+                alt="Mar Company - Fundadora de Dakota Cazadora"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                priority
+              />
             </div>
-            <div className="bg-dakota-nude rounded-sm h-96 flex items-center justify-center">
-              <div className="text-center text-dakota-brown/40">
-                <svg className="w-32 h-32 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-                <p className="text-sm">Tradición Italiana</p>
-              </div>
-            </div>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center mb-20">
-            <div className="order-2 md:order-1 bg-dakota-nude rounded-sm h-96 flex items-center justify-center">
-              <div className="text-center text-dakota-brown/40">
-                <svg className="w-32 h-32 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                </svg>
-                <p className="text-sm">Diseño Contemporáneo</p>
-              </div>
-            </div>
-            <div className="order-1 md:order-2">
-              <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-6">
-                Nuestra Filosofía
-              </h2>
-              <p className="text-dakota-brown/80 leading-relaxed">
-                Cada pieza es creada con atención meticulosa al detalle, utilizando técnicas tradicionales italianas y materiales de la más alta calidad.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-dakota-beige rounded-sm p-12 text-center">
-            <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-8">
-              Nuestros Valores
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {/* Story */}
+            <div className="space-y-8">
               <div>
-                <div className="w-20 h-20 bg-dakota-brown rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-10 h-10 text-dakota-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                  </svg>
-                </div>
-                <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Calidad</h3>
-                <p className="text-dakota-brown/70 text-sm">
-                  Materiales premium y técnicas artesanales
+                <h2 className="font-serif text-4xl md:text-5xl font-bold text-dakota-brown mb-6">
+                  Mar Company
+                </h2>
+                <p className="text-lg text-dakota-brown/80 leading-relaxed">
+                  En el corazón de nuestra marca late la historia de una transformación.
                 </p>
               </div>
-              <div>
-                <div className="w-20 h-20 bg-dakota-brown rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-10 h-10 text-dakota-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                  </svg>
-                </div>
-                <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Autenticidad</h3>
-                <p className="text-dakota-brown/70 text-sm">
-                  Tradición de la orfebrería italiana
+
+              <div className="space-y-6">
+                <p className="text-dakota-brown/80 leading-relaxed">
+                  Mar no siempre se dedicó a la moda. Su camino comenzó en el mundo de las finanzas, donde se graduó como Contadora Pública y Licenciada en Administración de Empresas. Sin embargo, tras diez años en el sector bancario, sintió el llamado de su verdadera vocación y en 2014 se sumergió de lleno en el estudio del Diseño de Indumentaria.
                 </p>
-              </div>
-              <div>
-                <div className="w-20 h-20 bg-dakota-brown rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-10 h-10 text-dakota-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                  </svg>
-                </div>
-                <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Pasión</h3>
-                <p className="text-dakota-brown/70 text-sm">
-                  El amor por la joyería en cada detalle
+
+                <p className="text-dakota-brown/80 leading-relaxed">
+                  Buscando inspiración y nuevas perspectivas, Mar se estableció en Barcelona en 2021. Su viaje la llevó a especializarse en moda entre Madrid y París, absorbiendo las últimas tendencias y perfeccionando su visión.
+                </p>
+
+                <p className="text-dakota-brown/80 leading-relaxed">
+                  Fue un viaje a Italia en 2023 el que encendió una nueva pasión: la Bijouterie Italiana. Allí, no solo aprendió las técnicas de especialización y comercialización de joyas, sino que también encontró una nueva forma de expresión.
                 </p>
               </div>
             </div>
@@ -97,16 +64,87 @@ export default function Nosotros() {
         </div>
       </section>
 
-      <section className="py-20 px-6 bg-dakota-sand/30">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-serif text-4xl font-semibold text-dakota-brown mb-8">
-            Comprometidos con la Excelencia
+      {/* Vision Section */}
+      <section className="py-20 px-6 bg-dakota-beige/40">
+        <div className="max-w-4xl mx-auto">
+          <div className="space-y-8">
+            <h2 className="font-serif text-4xl md:text-5xl font-bold text-dakota-brown text-center mb-8">
+              Nuestra Visión
+            </h2>
+
+            <p className="text-lg text-dakota-brown/80 leading-relaxed">
+              En 2025, Mar regresa a Buenos Aires para dar vida a su proyecto más personal. Esta colección es el resultado de su viaje, una fusión de sus pasiones que dialoga con las tendencias que marcan el pulso de la ciudad.
+            </p>
+
+            <p className="text-lg text-dakota-brown/80 leading-relaxed">
+              Verás reflejado el espíritu bohemio y femenino en la delicadeza de nuestras piezas, así como la audacia del "color block" en nuestras combinaciones más atrevidas. Inspirada en el maximalismo que hoy es tendencia, te invitamos a superponer y mezclar nuestras joyas, creando un look único que cuente tu propia historia.
+            </p>
+
+            <p className="text-lg text-dakota-brown/80 leading-relaxed">
+              Cada accesorio está diseñado para la mujer contemporánea, aquella que valora tanto la elegancia atemporal como la libertad de expresar su individualidad.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Values Grid */}
+      <section className="py-20 px-6">
+        <div className="max-w-container mx-auto">
+          <h2 className="font-serif text-4xl md:text-5xl font-bold text-dakota-brown text-center mb-16">
+            Nuestros Valores
           </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div className="text-center">
+              <div className="w-20 h-20 bg-dakota-brown rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-10 h-10 text-dakota-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Pasión</h3>
+              <p className="text-dakota-brown/70">
+                Un testimonio de que nunca es tarde para seguir tus pasiones
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-20 h-20 bg-dakota-brown rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-10 h-10 text-dakota-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+              </div>
+              <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Sofisticación</h3>
+              <p className="text-dakota-brown/70">
+                Influencias de Barcelona, Madrid, París e Italia
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-20 h-20 bg-dakota-brown rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg className="w-10 h-10 text-dakota-cream" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                </svg>
+              </div>
+              <h3 className="font-serif text-2xl font-semibold text-dakota-brown mb-3">Creatividad</h3>
+              <p className="text-dakota-brown/70">
+                Fusión de tradición italiana y tendencias contemporáneas
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-6 bg-gradient-to-br from-dakota-sand via-dakota-nude to-dakota-beige">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="font-serif text-2xl md:text-3xl text-dakota-brown mb-8 italic">
+            "Una colección que es más que moda, es un testimonio de que nunca es tarde para seguir tus pasiones."
+          </p>
           <a 
             href="/tienda" 
-            className="inline-block bg-dakota-brown text-dakota-cream px-10 py-4 rounded-sm hover:bg-dakota-brown/90 transition-colors font-medium"
+            className="inline-block bg-dakota-brown text-dakota-cream px-12 py-4 rounded-sm hover:bg-dakota-brown/90 transition-all duration-300 hover:shadow-lg font-medium text-lg"
           >
-            Explorar Colección
+            Descubrir la Colección
           </a>
         </div>
       </section>

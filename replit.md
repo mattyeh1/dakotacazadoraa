@@ -109,10 +109,12 @@ Sitio web de e-commerce de lujo para "Dakota Cazadora", una marca de joyería ar
    - Navbar con Login/Registro o Perfil/Logout según estado de autenticación
 
 2. **Nosotros** (`/nosotros`)
-   - Historia de la marca
-   - Filosofía y valores
-   - Compromiso con la excelencia
-   - Diseño elegante y minimalista
+   - Historia auténtica de Mar Company (fundadora)
+   - Transformación desde finanzas a diseño de moda
+   - Viaje de especialización: Barcelona, Madrid, París e Italia
+   - Foto profesional de Mar Company integrada
+   - Sección de visión: fusión de pasiones y tendencias
+   - Valores: Pasión, Sofisticación, Creatividad
 
 3. **Cuidados** (`/cuidados`)
    - Guía completa de cuidado de joyas
