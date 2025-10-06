@@ -11,11 +11,7 @@ export default function Footer() {
             <Link href="/" className="inline-block font-serif text-3xl font-bold mb-6 text-dakota-brown hover:text-dakota-brown-light transition-colors">
               Dakota Cazadora
             </Link>
-            <p className="text-dakota-brown/80 text-sm leading-relaxed mb-6 max-w-md">
-              Joyería artesanal italiana que combina la elegancia clásica con el diseño contemporáneo. 
-              Cada pieza cuenta una historia de dedicación y excelencia.
-            </p>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 mt-2">
               <a 
                 href="#" 
                 className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-dakota-brown hover:bg-dakota-brown hover:text-dakota-cream transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1"
