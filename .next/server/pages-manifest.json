@@ -4,5 +4,5 @@
   "/_document": "pages/_document.js",
   "/": "pages/index.js",
   "/api/productos": "pages/api/productos.js",
-  "/admin/imagenes": "pages/admin/imagenes.js"
+  "/login": "pages/login.js"
 }
