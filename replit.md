@@ -6,6 +6,9 @@ Dakota Cazadora is a luxury e-commerce platform for artisanal Italian jewelry. T
 ## User Preferences
 I prefer simple language and detailed explanations. I want iterative development and for you to ask before making major changes. Do not make changes to the folder `Z` or the file `Y`.
 
+### Social Media
+- Only display Instagram icon in the footer (removed Facebook and Pinterest)
+
 ## System Architecture
 
 ### UI/UX Decisions
