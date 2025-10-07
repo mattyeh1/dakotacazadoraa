@@ -26,7 +26,7 @@ export default function ImagenesAdmin() {
   const cargarImagenes = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:3001/api/imagenes', {
+      const res = await fetch('/api/admin/imagenes', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -40,7 +40,7 @@ export default function ImagenesAdmin() {
 
   const handleGetUploadParameters = async () => {
     const token = localStorage.getItem('token');
-    const res = await fetch('http://localhost:3001/api/imagenes/upload-url', {
+    const res = await fetch('/api/admin/imagenes/upload-url', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${token}` }
     });
@@ -63,7 +63,7 @@ export default function ImagenesAdmin() {
 
       try {
         const token = localStorage.getItem('token');
-        const res = await fetch('http://localhost:3001/api/imagenes/register', {
+        const res = await fetch('/api/admin/imagenes', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -94,9 +94,13 @@ export default function ImagenesAdmin() {
 
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:3001/api/imagenes/${id}`, {
+      const res = await fetch('/api/admin/imagenes', {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ id })
       });
 
       if (res.ok) {
@@ -110,7 +114,7 @@ export default function ImagenesAdmin() {
   };
 
   const copiarURL = (url) => {
-    const fullURL = `http://localhost:3001/api/imagenes/serve${url.replace('/objects/', '/')}`;
+    const fullURL = `/api/imagenes/serve${url.replace('/objects/', '/')}`;
     navigator.clipboard.writeText(fullURL);
     alert('URL copiada al portapapeles');
   };
@@ -165,7 +169,7 @@ export default function ImagenesAdmin() {
                 <div key={imagen.id} className="border border-dakota-sand rounded-sm overflow-hidden">
                   <div className="relative h-48 bg-dakota-beige">
                     <img
-                      src={`http://localhost:3001/api/imagenes/serve${imagen.url.replace('/objects/', '/')}`}
+                      src={`/api/imagenes/serve${imagen.url.replace('/objects/', '/')}`}
                       alt={imagen.nombre}
                       className="w-full h-full object-cover"
                     />

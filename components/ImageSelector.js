@@ -14,7 +14,7 @@ export default function ImageSelector({ value, onChange, label, token }) {
   const cargarImagenes = async () => {
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:3001/api/imagenes', {
+      const res = await fetch('/api/admin/imagenes', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -27,7 +27,7 @@ export default function ImageSelector({ value, onChange, label, token }) {
   };
 
   const seleccionarImagen = (url) => {
-    const fullURL = `http://localhost:3001/api/imagenes/serve${url.replace('/objects/', '/')}`;
+    const fullURL = `/api/imagenes/serve${url.replace('/objects/', '/')}`;
     onChange(fullURL);
     setShowModal(false);
   };
@@ -95,7 +95,7 @@ export default function ImageSelector({ value, onChange, label, token }) {
                     >
                       <div className="relative h-32 bg-dakota-beige">
                         <img
-                          src={`http://localhost:3001/api/imagenes/serve${imagen.url.replace('/objects/', '/')}`}
+                          src={`/api/imagenes/serve${imagen.url.replace('/objects/', '/')}`}
                           alt={imagen.nombre}
                           className="w-full h-full object-cover"
                         />
