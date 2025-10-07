@@ -117,10 +117,11 @@ Sitio web de e-commerce de lujo para "Dakota Cazadora", una marca de joyería ar
    - Valores: Pasión, Sofisticación, Creatividad
 
 3. **Cuidados** (`/cuidados`)
-   - Guía completa de cuidado de joyas
-   - Limpieza y almacenamiento
-   - Cuidados específicos por material
-   - Recomendaciones profesionales
+   - Título: "El arte de cuidar tus joyas"
+   - Introducción sobre filosofía Dakota y joyas bañadas en oro
+   - 9 consejos específicos de cuidado con diseño de tarjetas
+   - Cierre emotivo sobre el cuidado como disfrute
+   - Diseño minimalista con bullets especiales (・)
 
 4. **Tienda** (`/tienda`)
    - Catálogo completo de productos
