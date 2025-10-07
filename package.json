@@ -15,8 +15,13 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@google-cloud/storage": "^7.17.2",
     "@neondatabase/serverless": "^1.0.2",
     "@tailwindcss/postcss": "^4.1.14",
+    "@uppy/aws-s3": "^5.0.1",
+    "@uppy/core": "^5.0.2",
+    "@uppy/dashboard": "^5.0.2",
+    "@uppy/react": "^5.1.0",
     "autoprefixer": "^10.4.21",
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",

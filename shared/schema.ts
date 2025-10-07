@@ -41,6 +41,14 @@ export const itemsOrden = pgTable('items_orden', {
   subtotal: numeric('subtotal', { precision: 10, scale: 2 }).notNull(),
 });
 
+export const imagenes = pgTable('imagenes', {
+  id: serial('id').primaryKey(),
+  nombre: varchar('nombre', { length: 255 }).notNull(),
+  url: text('url').notNull(),
+  usuarioId: integer('usuario_id').references(() => usuarios.id, { onDelete: 'set null' }),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
 export const usuariosRelations = relations(usuarios, ({ many }) => ({
   ordenes: many(ordenes),
 }));
@@ -72,3 +80,5 @@ export type Producto = typeof productos.$inferSelect;
 export type InsertProducto = typeof productos.$inferInsert;
 export type ItemOrden = typeof itemsOrden.$inferSelect;
 export type InsertItemOrden = typeof itemsOrden.$inferInsert;
+export type Imagen = typeof imagenes.$inferSelect;
+export type InsertImagen = typeof imagenes.$inferInsert;

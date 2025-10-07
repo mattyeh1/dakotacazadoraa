@@ -1,7 +1,7 @@
 modules = ["nodejs-20", "postgresql"]
 [agent]
 expertMode = true
-integrations = ["javascript_database:1.0.0"]
+integrations = ["javascript_database:1.0.0", "javascript_object_storage:1.0.0"]
 
 [nix]
 channel = "stable-25_05"
@@ -53,10 +53,6 @@ externalPort = 3001
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 34345
-externalPort = 3002
 
 [[ports]]
 localPort = 45285

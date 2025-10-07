@@ -1,5 +1,6 @@
 import AdminLayout from '../../components/AdminLayout';
 import { useAuth } from '../../context/AuthContext';
+import ImageSelector from '../../components/ImageSelector';
 import { useState, useEffect } from 'react';
 
 export default function AdminProductos() {
@@ -205,16 +206,12 @@ export default function AdminProductos() {
                 />
               </div>
 
-              <div>
-                <label className="block text-dakota-marron mb-2">Imagen Principal (URL) *</label>
-                <input
-                  type="url"
-                  value={formData.imagenPrincipal}
-                  onChange={(e) => setFormData({ ...formData, imagenPrincipal: e.target.value })}
-                  className="w-full p-3 rounded-lg bg-dakota-crema text-dakota-marron"
-                  required
-                />
-              </div>
+              <ImageSelector
+                label="Imagen Principal *"
+                value={formData.imagenPrincipal}
+                onChange={(value) => setFormData({ ...formData, imagenPrincipal: value })}
+                token={token}
+              />
 
               <div>
                 <label className="block text-dakota-marron mb-2">Imágenes Secundarias (URLs separadas por comas)</label>
@@ -223,7 +220,7 @@ export default function AdminProductos() {
                   value={formData.imagenesSecundarias}
                   onChange={(e) => setFormData({ ...formData, imagenesSecundarias: e.target.value })}
                   className="w-full p-3 rounded-lg bg-dakota-crema text-dakota-marron"
-                  placeholder="https://ejemplo.com/img1.jpg, https://ejemplo.com/img2.jpg"
+                  placeholder="Opcional: URLs adicionales separadas por comas"
                 />
               </div>
 

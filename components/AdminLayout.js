@@ -31,6 +31,7 @@ export default function AdminLayout({ children }) {
     { name: 'Usuarios', href: '/admin/usuarios', icon: '👥' },
     { name: 'Productos', href: '/admin/productos', icon: '💍' },
     { name: 'Órdenes', href: '/admin/ordenes', icon: '📦' },
+    { name: 'Imágenes', href: '/admin/imagenes', icon: '🖼️' },
   ];
 
   return (
