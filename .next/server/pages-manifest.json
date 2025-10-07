@@ -2,10 +2,6 @@
   "/_app": "pages/_app.js",
   "/_error": "pages/_error.js",
   "/_document": "pages/_document.js",
-  "/cuidados": "pages/cuidados.js",
   "/": "pages/index.js",
-  "/admin": "pages/admin.js",
-  "/admin/imagenes": "pages/admin/imagenes.js",
-  "/api/productos": "pages/api/productos.js",
-  "/login": "pages/login.js"
+  "/admin": "pages/admin.js"
 }
