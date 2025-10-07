@@ -133,6 +133,40 @@ class ObjectStorageService {
       }
     }
   }
+
+  async deleteObject(objectPath) {
+    // Normalize the path first (handles full URLs and /objects/ paths)
+    const normalizedPath = this.normalizeObjectEntityPath(objectPath);
+    
+    if (!normalizedPath.startsWith("/objects/")) {
+      throw new ObjectNotFoundError();
+    }
+
+    const parts = normalizedPath.slice(1).split("/");
+    if (parts.length < 2) {
+      throw new ObjectNotFoundError();
+    }
+
+    const entityId = parts.slice(1).join("/");
+    let entityDir = this.getPrivateObjectDir();
+    if (!entityDir.endsWith("/")) {
+      entityDir = `${entityDir}/`;
+    }
+    const objectEntityPath = `${entityDir}${entityId}`;
+    const { bucketName, objectName } = parseObjectPath(objectEntityPath);
+    const bucket = objectStorageClient.bucket(bucketName);
+    const objectFile = bucket.file(objectName);
+    
+    // Check if object exists before attempting deletion
+    const [exists] = await objectFile.exists();
+    if (!exists) {
+      // Object already deleted or never existed - not a fatal error
+      return { existed: false };
+    }
+    
+    await objectFile.delete();
+    return { existed: true };
+  }
 }
 
 function parseObjectPath(path) {

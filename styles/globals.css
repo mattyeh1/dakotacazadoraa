@@ -179,3 +179,50 @@
     transform: scale(1);
   }
 }
+
+/* Uppy Dashboard Styles */
+.uppy-Root {
+  position: relative;
+  font-family: var(--font-sans);
+}
+
+.uppy-Dashboard {
+  background-color: white;
+  border-radius: 0.5rem;
+}
+
+.uppy-Dashboard-inner {
+  padding: 1rem;
+}
+
+.uppy-Dashboard-AddFiles {
+  border: 2px dashed var(--color-dakota-sand);
+  border-radius: 0.5rem;
+  background: var(--color-dakota-cream);
+}
+
+.uppy-Dashboard-AddFiles-title {
+  color: var(--color-dakota-brown);
+}
+
+.uppy-DashboardContent-title {
+  color: var(--color-dakota-brown);
+  font-weight: 600;
+}
+
+.uppy-size--md .uppy-DashboardContent-bar {
+  border-top-color: var(--color-dakota-sand);
+}
+
+.uppy-StatusBar {
+  background-color: var(--color-dakota-beige);
+}
+
+.uppy-StatusBar-actionBtn--upload {
+  background-color: var(--color-dakota-brown);
+  color: var(--color-dakota-cream);
+}
+
+.uppy-StatusBar-actionBtn--upload:hover {
+  background-color: var(--color-dakota-brown-dark);
+}
