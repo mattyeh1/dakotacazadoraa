@@ -10,12 +10,9 @@ export default function Nosotros() {
       {/* Hero Section */}
       <section className="relative py-24 bg-gradient-to-br from-dakota-cream via-dakota-sand to-dakota-nude">
         <div className="max-w-container mx-auto px-6 text-center">
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-dakota-brown mb-4">
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-dakota-brown">
             Nuestra Historia
           </h1>
-          <p className="text-xl text-dakota-brown/70 max-w-2xl mx-auto">
-            Una transformación que se entrelaza con las calles de Buenos Aires, la sofisticación de Europa y la pasión por el detalle.
-          </p>
         </div>
       </section>
 
