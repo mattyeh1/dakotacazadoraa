@@ -11,8 +11,10 @@ export default function Home() {
     fetch('/api/productos')
       .then(res => res.json())
       .then(data => {
-        const destacados = data.filter(p => p.destacado === 1).slice(0, 4);
-        setProductosDestacados(destacados);
+        if (Array.isArray(data)) {
+          const destacados = data.filter(p => p.destacado === 1).slice(0, 4);
+          setProductosDestacados(destacados);
+        }
         setLoading(false);
       })
       .catch(error => {
