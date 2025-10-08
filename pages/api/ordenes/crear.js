@@ -4,9 +4,10 @@ export default async function handler(req, res) {
   }
 
   try {
+    const backendUrl = process.env.BACKEND_URL || 'http://localhost:3001';
     const token = req.headers.authorization?.replace('Bearer ', '');
     
-    const response = await fetch('http://localhost:3001/api/ordenes/crear', {
+    const response = await fetch(`${backendUrl}/api/ordenes/crear`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
