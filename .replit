@@ -55,14 +55,10 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 41821
-externalPort = 3002
-
-[[ports]]
 localPort = 45285
 externalPort = 3000
 
 [deployment]
-run = ["sh", "-c", "node server/index.js & npm start & wait"]
+run = ["sh", "-c", "node server/index.js & npm start"]
 deploymentTarget = "gce"
 build = ["sh", "-c", "npm run build"]
