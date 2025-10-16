@@ -56,3 +56,74 @@ I prefer simple language and detailed explanations. I want iterative development
 - **Uppy**: Frontend library for file uploading with S3 compatibility.
 - **bcryptjs**: For password hashing.
 - **jsonwebtoken**: For JWT-based authentication.
+
+## Deployment Configuration
+
+### Deployment Type
+- **Type**: VM (Virtual Machine) - Required to keep both backend and frontend services running simultaneously.
+
+### Build and Run Commands
+- **Build Command**: `npm run build` - Compiles Next.js for production.
+- **Run Command**: `bash -c "node server/index.js & npm start"` - Starts both Express backend and Next.js frontend.
+
+### Required Environment Variables for Deployment
+Configure these secrets in your Replit deployment settings:
+
+#### Automatically Provided in Development (Available in Replit workspace)
+1. **DATABASE_URL**: Provided by Replit PostgreSQL integration
+2. **SESSION_SECRET**: Provided by Replit for JWT authentication
+3. **Object Storage Variables**: Provided by Replit Object Storage integration
+   - DEFAULT_OBJECT_STORAGE_BUCKET_ID
+   - PRIVATE_OBJECT_DIR
+   - PUBLIC_OBJECT_SEARCH_PATHS
+
+#### Must Configure Manually in Deployment
+⚠️ **Important**: When deploying, you must manually add these secrets in the deployment settings:
+
+1. **BACKEND_URL**: Your deployment URL (e.g., `https://your-app.replit.app`)
+   - Used by Next.js API routes to communicate with the Express backend
+   - **Critical for Mercado Pago**: Used for webhook notifications - must be publicly accessible
+   - In development: use `http://localhost:3001`
+   - In deployment: use your public deployment URL (same as FRONTEND_URL)
+
+2. **FRONTEND_URL**: Your deployment URL (e.g., `https://your-app.replit.app`)
+   - Used by Mercado Pago for payment redirect URLs (success, failure, pending)
+   - Set this to your actual deployment domain after first deployment
+
+3. **MERCADOPAGO_ACCESS_TOKEN**: Your Mercado Pago access token
+   - Required for payment processing
+   - Get this from your Mercado Pago developer account
+
+4. **SESSION_SECRET**: A strong random string for JWT authentication
+   - Generate a secure random string (e.g., use `openssl rand -base64 32`)
+   - This is auto-provided in development, but must be set manually in deployment
+
+5. **DATABASE_URL**: Your production database connection string
+   - If using Replit database, this may be auto-linked
+   - Verify in deployment settings that it points to your production database
+
+### Port Configuration
+- **Backend**: Runs on port 3001 (Express server)
+- **Frontend**: Runs on port 5000 (Next.js server)
+- Port 5000 is exposed to the public through Replit's proxy
+
+### Post-Deployment Verification Checklist
+After deploying, verify both services are running correctly:
+
+1. **Check Backend Health**:
+   - Access: `https://your-deployment-url/api/health`
+   - Expected response: `{"status":"ok","message":"Backend Dakota Cazadora funcionando correctamente"}`
+
+2. **Check Frontend**:
+   - Access: `https://your-deployment-url`
+   - You should see the Dakota Cazadora homepage with products
+
+3. **Verify Environment Variables**:
+   - Check deployment logs for any missing environment variable errors
+   - Ensure BACKEND_URL, FRONTEND_URL, and MERCADOPAGO_ACCESS_TOKEN are set
+
+4. **Test Key Features**:
+   - Browse product catalog
+   - View product details
+   - Add items to cart
+   - Test user registration/login (if database is seeded)

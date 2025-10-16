@@ -25,10 +25,10 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/main.js",
       "static/chunks/pages/_error.js"
     ],
-    "/nosotros": [
+    "/tienda": [
       "static/chunks/webpack.js",
       "static/chunks/main.js",
-      "static/chunks/pages/nosotros.js"
+      "static/chunks/pages/tienda.js"
     ]
   },
   "ampFirstPages": []
